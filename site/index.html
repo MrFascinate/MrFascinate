@@ -245,13 +245,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .msg{width:100%;margin:6px 0 0;font-size:15px;color:var(--ink-2)}
 
 /* UNIVERSE GAME */
-.ug{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ug{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .ug>*{min-width:0}
-.ugart{position:relative;border-radius:var(--r);overflow:hidden;background:var(--ink);box-shadow:var(--shadow);aspect-ratio:4/3;max-width:100%}
+.ugart{position:relative;border-radius:var(--r);overflow:hidden;background:var(--ink);box-shadow:var(--shadow);aspect-ratio:1023/1537;width:100%;max-width:440px;justify-self:center}
 .ugart img{width:100%;height:100%;object-fit:cover;display:block}
-.ugart .ugtitle{position:absolute;inset:auto 0 0 0;padding:28px 24px 22px;background:linear-gradient(0deg,rgba(10,11,18,.92),rgba(10,11,18,0));color:#fff}
-.ugart small{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
-.ugart b{display:block;font-size:clamp(28px,3.4vw,46px);line-height:1;font-weight:800}
 .ugtv{background:var(--ink);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
 .ugtv .screen{border-radius:10px}
 .ugtv canvas{width:100%;height:100%;display:block;opacity:.3}
@@ -351,13 +348,13 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
 @media (max-width:560px){.fab{padding:12px 18px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.fab:hover{transform:none}}
 
-.credits ul.logos{display:flex;flex-wrap:wrap;align-items:center;gap:22px 34px}
-.credits ul.logos li{display:flex;align-items:center}
-.credits ul.logos img{height:44px;width:auto;max-width:150px;object-fit:contain;display:block}
-.credits ul.logos img.wide{height:24px;max-width:190px}
+.credits ul.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:26px 30px}
+.credits ul.logos li{display:flex;align-items:center;min-width:0}
+.credits ul.logos img{height:44px;width:auto;max-width:min(150px,100%);object-fit:contain;object-position:left center;display:block}
+.credits ul.logos img.wide{height:24px;max-width:min(190px,100%)}
 .credits .also{margin:20px 0 0;font-size:15px;line-height:1.5;color:var(--ink-2)}
 .credits .also b{color:var(--ink)}
-@media (max-width:560px){.credits ul.logos{gap:18px 24px}.credits ul.logos img{height:36px;max-width:120px}.credits ul.logos img.wide{height:20px;max-width:150px}}
+@media (max-width:560px){.credits ul.logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px}.credits ul.logos img{height:36px;max-width:100%}.credits ul.logos img.wide{height:20px;max-width:100%}}
 </style>
 </head>
 <body>
@@ -440,6 +437,12 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
             <li><img src="assets/logos/nsta.png" alt="National Science Teaching Association" width="480" height="180"></li>
             <li><img src="assets/logos/toshiba.png" alt="Toshiba" width="1052" height="171" class="wide"></li>
             <li><img src="assets/logos/dodstem.png" alt="Department of Defense STEM" width="579" height="180"></li>
+            <li><img src="assets/logos/nycdoe.png" alt="NYC Department of Education" width="294" height="180"></li>
+            <li><img src="assets/logos/purdue.png" alt="Purdue University" width="278" height="180"></li>
+            <li><img src="assets/logos/fetc.png" alt="Future of Education Technology Conference" width="459" height="180"></li>
+            <li><img src="assets/logos/fordham.png" alt="Fordham University" width="537" height="180"></li>
+            <li><img src="assets/logos/edfarm.png" alt="Ed Farm" width="866" height="180"></li>
+            <li><img src="assets/logos/sacredheart.png" alt="Sacred Heart University" width="746" height="180"></li>
           </ul>
           <p class="also"><b>Also:</b> ABC News · Al Roker Entertainment · Bill Nye the Science Guy · WEDU PBS · ATTN · TEDxYouth@UrsulineAcademy</p>
         </div>
@@ -453,7 +456,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
       <div>
         <div class="tag">About</div>
         <h2 class="big" id="abh">Forbes 30 Under 30. South Side of Chicago. On a mission to make science cool.</h2>
-        <p class="lead">Justin is an award-winning science communicator, TV host and producer. He has hosted for Al Roker Entertainment, executive produced a PBS Digital Studios series, and built his own Unreal Engine shows about life on Mars and other worlds.</p>
+        <p class="lead">Justin "Mr. Fascinate" Shaifer is an award-winning science communicator, TV host and producer. He has hosted for Al Roker Entertainment, executive produced a PBS Digital Studios series, and built his own Unreal Engine shows about life on Mars and other worlds.</p>
       </div>
       <ul class="facts">
         <li><b>Hosted in a real pressure suit</b> · Forging the Future, ep. 106 "Life Off Earth"</li>
@@ -544,7 +547,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   <!-- THE UNIVERSE GAME -->
   <section class="blk" aria-labelledby="ugh" style="padding-top:0">
     <div class="wrap ug">
-      <div class="ugart"><img src="assets/img/universe-game-cover.jpg" alt="Deep-field view of thousands of galaxies, the key art from The Universe Game landing page"><div class="ugtitle"><small>A novel by Justin "Mr. Fascinate" Shaifer</small><b>The Universe Game</b></div></div>
+      <div class="ugart"><img src="assets/img/universe-game-cover.jpg" alt="Book cover: The Universe Game, Book One: The Final Computer. A glowing block-shaped robot holds the Earth, surrounded by cosmic beings." width="1023" height="1537" loading="lazy"></div>
       <div>
         <div class="tag">The Universe Game</div>
         <p class="meta">Book One · The Final Computer · A science-fiction novel</p>
