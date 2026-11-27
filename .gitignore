@@ -1,0 +1,4 @@
+# Design wireframes and source media stay local (not published).
+wireframes/
+.vercel/
+.DS_Store
