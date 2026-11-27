@@ -14,6 +14,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Rubik:wght@300;400;500;700;800;900&family=VT323&display=swap">
+<script>
+/* 3D trial: /3d (or ?fx=3d) loads an extra layer on top of this same page. */
+(function(){
+  if(!(/^\/3d\/?$/.test(location.pathname)||/[?&]fx=3d\b/.test(location.search)))return;
+  var d=document,r=d.documentElement;r.classList.add('fx3d');
+  function on(){r.classList.add('fx3d-on')}
+  var l=d.createElement('link');l.rel='stylesheet';l.href='assets/fx3d.css';l.onload=l.onerror=on;d.head.appendChild(l);
+  setTimeout(on,2500);
+  addEventListener('DOMContentLoaded',function(){var s=d.createElement('script');s.src='assets/fx3d.js';d.body.appendChild(s)});
+})();
+</script>
+<style>html.fx3d:not(.fx3d-on) .tv{visibility:hidden}</style>
 <style>
 /* Mr. Fascinate · Channel Surf (space age).
    Three colours: logo blue #5B95E6 (single accent), ink navy #14151F, cool off-white #F5F6FA, plus tints.
@@ -545,7 +557,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   <!-- THE UNIVERSE GAME -->
   <section class="blk" aria-labelledby="ugh" style="padding-top:0">
     <div class="wrap ug">
-      <div class="ugart"><img src="assets/img/universe-game-cover.jpg" alt="Book cover: The Universe Game, Book One: The Final Computer. A glowing block-shaped robot holds the Earth, surrounded by cosmic beings." width="1023" height="1537" loading="lazy"></div>
+      <div class="ugart"><img src="assets/img/universe-game-book1.jpg" alt="Book cover: The Universe Game, Book One: The Final Computer. A glowing block-shaped robot holds the Earth, surrounded by cosmic beings." width="1023" height="1537" loading="lazy"></div>
       <div>
         <h2 class="big" id="ugh">The Universe Game</h2>
         <p class="lead">A science-fiction novel. One of the last members of an ancient superintelligent species follows a final message from a lost friend to a relic: a black-hole computer that runs a universe he can enter and play.</p>

@@ -1,9 +1,5 @@
 {
   "cleanUrls": true,
-  "headers": [
-    {
-      "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
-    }
-  ]
+  "trailingSlash": false,
+  "rewrites": [{ "source": "/3d", "destination": "/index.html" }]
 }
