@@ -1,53 +1,54 @@
 {
- "image": {
-  "width": 1808,
-  "height": 2002
- },
- "screen": {
-  "left": 11.785,
-  "top": 28.239,
-  "width": 71.294,
-  "height": 34.802,
-  "borderRadius": "10.7% / 20.3%"
- },
- "keys": [
-  {
-   "left": 9.927,
-   "top": 71.608,
-   "width": 11.011,
-   "height": 7.044
+  "image": {
+    "width": 1100,
+    "height": 1240,
+    "frames": 16,
+    "pattern": "tv3d-00.webp ... tv3d-15.webp"
   },
-  {
-   "left": 21.712,
-   "top": 72.245,
-   "width": 11.528,
-   "height": 6.903
+  "screen": {
+    "left": 11.884,
+    "top": 27.76,
+    "width": 71.157,
+    "height": 34.11,
+    "borderRadius": "10.7% / 20.3%"
   },
-  {
-   "left": 34.07,
-   "top": 72.589,
-   "width": 11.636,
-   "height": 6.835
+  "keys": [
+    {
+      "left": 10.03,
+      "top": 70.266,
+      "width": 10.99,
+      "height": 6.904
+    },
+    {
+      "left": 21.792,
+      "top": 70.891,
+      "width": 11.506,
+      "height": 6.766
+    },
+    {
+      "left": 34.126,
+      "top": 71.228,
+      "width": 11.613,
+      "height": 6.699
+    },
+    {
+      "left": 46.627,
+      "top": 71.447,
+      "width": 11.624,
+      "height": 6.697
+    },
+    {
+      "left": 59.374,
+      "top": 71.639,
+      "width": 11.659,
+      "height": 6.591
+    }
+  ],
+  "dial": {
+    "left": 73.829,
+    "top": 70.229,
+    "width": 9.815,
+    "height": 8.291
   },
-  {
-   "left": 46.595,
-   "top": 72.813,
-   "width": 11.646,
-   "height": 6.833
-  },
-  {
-   "left": 59.367,
-   "top": 73.009,
-   "width": 11.681,
-   "height": 6.724
-  }
- ],
- "dial": {
-  "left": 73.85,
-  "top": 71.57,
-  "width": 9.834,
-  "height": 8.46
- },
- "note": "Single still until the lighting sequence is rendered.",
- "frames": 1
+  "note": "Percentages of the cropped image; identical for every frame. Screen = holdout opening (alpha 0); place the video under it."
 }

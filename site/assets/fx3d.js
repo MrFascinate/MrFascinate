@@ -23,7 +23,8 @@
     i=clamp(Math.round(i),0,N-1);if(!ready[i]){for(var k=1;k<N;k++){if(ready[i-k]){i=i-k;break}if(ready[i+k]){i=i+k;break}}}
     if(!ready[i]||i===cur||!cx2)return;cur=i;cx2.clearRect(0,0,cv.width,cv.height);cx2.drawImage(frames[i],0,0,cv.width,cv.height);
   }
-  function fromScroll(){return clamp(scrollY/Math.max(1,(hero?hero.offsetHeight:800)*.8),0,1)*(N-1)}
+  /* the sweep runs from the top of the page until the set has scrolled out of view */
+  function fromScroll(){var end=wrap?wrap.getBoundingClientRect().bottom+scrollY:800;return clamp(scrollY/Math.max(1,end*.92),0,1)*(N-1)}
   if(pod&&wrap){
     fetch(FR+'rects.json').then(function(r){return r.json()}).then(function(R){
       N=R.frames||16;
