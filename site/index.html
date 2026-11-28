@@ -181,13 +181,19 @@ h1 em{font-style:normal;color:var(--blue)}
 .about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
 .about>*{min-width:0}
 .aside{display:grid;gap:34px}
-/* then and now: two cutouts and an arrow, no cards. Each figure fades out at the bottom (and the school photo at its cropped right edge). */
-.thennow{margin:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(38px,5vw,70px) minmax(0,1fr);align-items:end;gap:clamp(8px,1.2vw,16px);padding:8% 0 0 11%}
-.tn{position:relative;aspect-ratio:4/5}
-.tn img{position:absolute;bottom:0;display:block;max-width:none;height:auto;filter:drop-shadow(0 3px 5px rgba(20,21,31,.22)) drop-shadow(0 14px 20px rgba(20,21,31,.2))}
-.tn.then img{right:-2%;width:128%;-webkit-mask-image:linear-gradient(#000 74%,transparent 99%),linear-gradient(90deg,#000 86%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 74%,transparent 99%),linear-gradient(90deg,#000 86%,transparent 99%);mask-composite:intersect}
-.tn.now img{left:0;width:100%;-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%)}
-.thennow .arrow{width:100%;height:auto;color:var(--blue);align-self:center}
+/* then and now: two tilted instant photos with a three-colour stripe and screen-font captions */
+.thennow{margin:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(34px,4.6vw,64px) minmax(0,1fr);align-items:center;gap:clamp(8px,1.2vw,16px);padding:4% 2% 2% 3%}
+.pol{background:#FBF9F2;padding:7% 7% 0;border-radius:10px;box-shadow:0 1px 2px rgba(20,21,31,.14),0 16px 30px -14px rgba(20,21,31,.42)}
+.pol.then{transform:rotate(-5deg)}
+.pol.now{transform:rotate(4deg)}
+.pol .win{position:relative;aspect-ratio:1/1.06;border-radius:3px;overflow:hidden;background:var(--ink)}
+.pol .win img{display:block;width:100%;height:100%;object-fit:cover}
+/* glossy print: a soft highlight across the picture */
+.pol .win::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 32%),linear-gradient(0deg,rgba(20,21,31,.16),rgba(20,21,31,0) 30%)}
+.pol .cap{display:flex;align-items:center;justify-content:space-between;padding:9% 1% 10%;font:400 clamp(17px,1.7vw,24px)/1 var(--osd);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+/* three-colour stripe, borrowed from the show tiles */
+.pol .cap i{width:34%;height:.5em;border-radius:99px;background:linear-gradient(90deg,#8CB7EE 0 33.3%,#F0D585 33.3% 66.6%,#F1B98A 66.6%)}
+.thennow .arrow{width:100%;height:auto;color:var(--blue)}
 .facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .facts li{position:relative;padding-left:20px;font-size:15px;line-height:1.45;color:var(--ink-2)}
 .facts li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--blue)}
@@ -499,9 +505,15 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
       </div>
       <div class="aside">
         <figure class="thennow">
-          <div class="tn then"><img src="assets/img/justin-teen.webp" alt="Justin as a high-school student in a tan school polo, giving a thumbs down in chemistry class" width="900" height="976" loading="lazy"></div>
+          <div class="pol then">
+            <div class="win"><img src="assets/img/justin-then.jpg" alt="Justin as a high-school student in a tan school polo, giving a thumbs down in chemistry class" width="760" height="806" loading="lazy"></div>
+            <div class="cap"><span>Then</span><i aria-hidden="true"></i></div>
+          </div>
           <svg class="arrow" viewBox="0 0 120 70" fill="none" aria-hidden="true"><path d="M6 46C34 14 72 10 104 30" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M84 12l24 20-30 10" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="tn now"><img src="assets/img/justin-now.webp" alt="Justin today in a black leather jacket, holding a visor and looking at the camera" width="800" height="1093" loading="lazy"></div>
+          <div class="pol now">
+            <div class="win"><img src="assets/img/justin-now.jpg" alt="Justin today in a black leather jacket in front of a glowing LED wall, looking at the camera" width="760" height="806" loading="lazy"></div>
+            <div class="cap"><span>Now</span><i aria-hidden="true"></i></div>
+          </div>
         </figure>
       <ul class="facts">
         <li><b>"The emerging STEM personality we need to hear"</b> · Forbes</li>
