@@ -134,10 +134,10 @@ nav.top ul a:hover{color:var(--on-dark);background:rgba(245,246,250,.06)}
 .key:hover{background:#DCE7FA}
 .key[aria-pressed="true"]{background:var(--blue);transform:translateY(5px);box-shadow:inset 0 2px 4px rgba(20,21,31,.35),0 1px 0 var(--blue-dk)}
 .key:active{transform:translateY(5px);box-shadow:inset 0 2px 4px rgba(20,21,31,.3),0 1px 0 #A9B3C7}
-.dialwrap{flex:none;position:relative;width:80px;height:80px;display:grid;place-items:center}
-.dial{position:relative;width:80px;height:80px;border:0;padding:0;cursor:pointer;background:none;filter:drop-shadow(0 5px 0 #A9B3C7)}
-.dial .star{position:absolute;inset:0;background:var(--ink);clip-path:polygon(50% 0%,57% 30%,85% 15%,70% 43%,100% 50%,70% 57%,85% 85%,57% 70%,50% 100%,43% 70%,15% 85%,30% 57%,0% 50%,30% 43%,15% 15%,43% 30%)}
-.dial i{position:absolute;inset:21px;border-radius:50%;background:#2B2E42;box-shadow:0 0 0 3px #fff;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.dialwrap{flex:none;position:relative;width:62px;height:62px;display:grid;place-items:center}
+.dial{position:relative;width:62px;height:62px;border:0;padding:0;cursor:pointer;background:none;border-radius:50%;filter:drop-shadow(0 5px 0 #A9B3C7)}
+.dial .star{position:absolute;inset:0;border-radius:50%;background:var(--ink)}
+.dial i{position:absolute;inset:12px;border-radius:50%;background:#2B2E42;box-shadow:0 0 0 3px #fff;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 .dial i::after{content:"";position:absolute;left:50%;top:5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--blue)}
 .dial:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:50%}
 .led{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px #DCE2EC,0 0 0 4px #A9B3C7;flex:none}
@@ -338,9 +338,9 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   .key b{font-size:clamp(10px,3vw,14px);letter-spacing:-.02em}
   .key sup{top:3px;right:4px;font-size:9px}
   .key .kl{display:none}.key .ks{display:inline}
-  .dialwrap,.dial{width:46px;height:46px}
+  .dialwrap,.dial{width:42px;height:42px}
   .dial{filter:drop-shadow(0 3px 0 #A9B3C7)}
-  .dial i{inset:12px;box-shadow:0 0 0 2px #fff}
+  .dial i{inset:9px;box-shadow:0 0 0 2px #fff}
   .dial i::after{top:3px;width:5px;height:5px;margin-left:-2.5px}
   .spk{width:26px;height:26px;background-size:6px 6px;box-shadow:inset 0 0 0 2px #F5F8FD}
   .wall{grid-template-columns:minmax(0,1fr)}
