@@ -84,8 +84,6 @@ nav.top ul a:hover{color:var(--on-dark);background:rgba(245,246,250,.06)}
 /* one-time hint under the set; fades out the first time someone changes channel */
 .tvhint{position:absolute;left:1%;bottom:3%;width:27%;margin:0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:5px;font:500 clamp(11px,1vw,13.5px)/1.25 var(--sans);color:var(--on-dark-2);pointer-events:none;transition:opacity .45s,transform .45s}
 .tvhint svg{width:clamp(20px,2.2vw,30px);height:auto;color:var(--blue)}
-.tvhint .press{display:none}
-@media (hover:hover) and (pointer:fine){.tvhint .tap{display:none}.tvhint .press{display:inline}}
 .tvhint.off{opacity:0;transform:translateY(8px)}
 @media (prefers-reduced-motion:no-preference){.tvhint svg{animation:hintnudge 1.8s ease-in-out infinite}}
 @keyframes hintnudge{50%{transform:translate(3px,-4px)}}
@@ -426,7 +424,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
               <div class="keys" role="group" aria-label="Channels" id="keys"></div>
             </div>
           </div>
-          <p class="tvhint" id="tvhint" aria-hidden="true"><svg viewBox="0 0 40 44" fill="none"><path d="M8 40C8 22 16 12 31 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M21 4l11 5-7 10" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="tap">Tap</span><span class="press">Press</span> a button to change the channel</span></p>
+          <p class="tvhint" id="tvhint" aria-hidden="true"><svg viewBox="0 0 40 44" fill="none"><path d="M8 40C8 22 16 12 31 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M21 4l11 5-7 10" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Change the channel</span></p>
           <div class="stand" aria-hidden="true"><span class="pool"></span><span class="stem"></span><span class="base"></span></div>
         </div>
       </div>

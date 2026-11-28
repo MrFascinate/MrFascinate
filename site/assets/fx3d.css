@@ -26,6 +26,12 @@ html.fx3d .dialwrap{position:absolute;transform:translateZ(1px)}
 html.fx3d .dial{width:100%;height:100%;filter:none;border-radius:50%}
 html.fx3d .dial:hover{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
 
+/* one-time hint: the arrow's tip sits just under the second key (the first one starts pressed) */
+html.fx3d .tvhint{inset:0;left:0;bottom:0;width:auto;display:block}
+html.fx3d .tvhint svg{position:absolute;left:20.3%;top:78.3%;width:9%;height:auto}
+html.fx3d .tvhint span{position:absolute;left:0;top:87%;width:25%;text-align:right;font-weight:600;color:#fff}
+@media (max-width:680px){html.fx3d .tvhint{width:auto;font-size:13px}html.fx3d .tvhint svg{width:9%}html.fx3d .tvhint span{width:27%;top:86.5%}}
+
 /* ---------- Books as objects ---------- */
 html.fx3d .book3d{position:relative;display:block;overflow:visible;background:none;box-shadow:none;border-radius:0;--t:28px;
   transform-style:preserve-3d;transform:perspective(1500px) rotateY(calc(var(--by,-20deg)*var(--bh,1)));transition:transform .55s cubic-bezier(.2,.7,.2,1)}
