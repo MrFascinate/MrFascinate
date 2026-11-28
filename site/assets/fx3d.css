@@ -14,7 +14,7 @@ html.fx3d .pod{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transfo
 /* Wider screens swap in the rendered metallic set. Rects come from the render (tv3d-rects.json). */
 @media (min-width:681px){
   html.fx3d .podwrap{max-width:min(600px,calc((100vh - 230px)*.9031));aspect-ratio:1808/2002}
-  html.fx3d .ant,html.fx3d .stand,html.fx3d .spk,html.fx3d .dial .star,html.fx3d .dial i{display:none}
+  html.fx3d .ant,html.fx3d .stand,html.fx3d .dial .star,html.fx3d .dial i{display:none}
   html.fx3d .pod{position:absolute;inset:0;display:block;padding:0;border-radius:0;background:none;box-shadow:none}
   html.fx3d .pod::after{content:"";position:absolute;inset:0;background:url(img/tv3d.webp) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 30px 34px rgba(0,0,0,.45))}
   /* moving highlight, masked to the set's silhouette */

@@ -13,7 +13,6 @@ html.hero3 .key .kl{display:none}html.hero3 .key .ks{display:inline}
 html.hero3 .keys{gap:8px}
 html.hero3 .dialwrap,html.hero3 .dial{width:52px;height:52px}
 html.hero3 .dial i{inset:10px}
-html.hero3 .spk{width:38px;height:38px;background-size:7px 7px}
 html.hero3 .ctl{gap:12px}
 @media (prefers-reduced-motion:no-preference){html.hero3.hero2 .host{animation:h2-up .9s cubic-bezier(.2,.8,.2,1) 1.1s both}}
 
@@ -34,7 +33,6 @@ html.hero3 .ctl{gap:12px}
   html.hero3 .key .kl{display:none}html.hero3 .key .ks{display:inline}
   html.hero3 .dialwrap,html.hero3 .dial{width:42px;height:42px}
   html.hero3 .dial i{inset:9px}
-  html.hero3 .spk{width:26px;height:26px;background-size:6px 6px}
   html.hero3 h1{font-size:30px}
   html.hero3 .ctas{flex-direction:column;align-items:flex-start}
 }
