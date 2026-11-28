@@ -291,7 +291,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 /* BOOKING */
 .booking{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
 .booking>*{min-width:0}
-.mailto{display:inline-block;margin-top:22px;font:700 20px/1.3 var(--sans);color:var(--blue-dk);text-underline-offset:4px}
+/* pointer toward the booking form: right on wide screens, down when the form sits underneath */
+.formcta{display:inline-flex;align-items:center;gap:14px;margin-top:24px;font:700 20px/1.3 var(--sans);color:var(--ink);text-decoration:none}
+.formcta svg{width:64px;height:auto;flex:none;color:var(--blue)}
+.formcta:hover span{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:no-preference){.formcta svg{animation:ctanudge 1.8s ease-in-out infinite}}
+@keyframes ctanudge{50%{transform:translateX(6px)}}
 .booking .btn.line{margin-top:18px}
 .bform{padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .bform>*{min-width:0}
@@ -313,6 +318,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
 @media (max-width:1060px){
   .hero{grid-template-columns:minmax(0,1fr)}
   .trust,.about,.lab,.booking{grid-template-columns:minmax(0,1fr)}
+  .formcta svg{transform:rotate(80deg);animation:none;width:52px}
   .cards3{grid-template-columns:minmax(0,1fr)}
   .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
   .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -630,7 +636,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
       <div>
         <h2 class="big" id="bh">Bring Mr. Fascinate to your stage.</h2>
         <p class="lead">Virtual and in-person, worldwide. Every booking includes a discovery call, a customized 45–60 minute talk, Q&amp;A and resources for attendees.</p>
-        <a class="mailto" href="mailto:justin@fascinate.media">justin@fascinate.media</a>
+        <a class="formcta" href="#bookform" id="formcta"><span>Fill out the form to get started</span><svg viewBox="0 0 64 30" fill="none" aria-hidden="true"><path d="M3 20C18 6 36 5 56 14" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M45 5l12 9-13 7" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <form class="card bform" id="bookform"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <label>Name<input name="name" required autocomplete="name"></label>
@@ -813,6 +819,11 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
       fab.classList.toggle('off',any);fab.tabIndex=any?-1:0;
     });
     [document.querySelector('.ctas'),document.getElementById('bookform')].forEach(function(el){if(el)io.observe(el)});
+  })();
+
+  /* the pointer beside the form scrolls to it and puts the cursor in the first field */
+  (function(){var c=document.getElementById('formcta'),f=document.getElementById('bookform');if(!c||!f)return;
+    c.addEventListener('click',function(e){e.preventDefault();f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});var i=f.querySelector('input[name=name]');if(i)setTimeout(function(){i.focus({preventScroll:true})},reduce?0:450)});
   })();
 
   /* Forms post to Formspree. Success is only shown when the service confirms it. */
