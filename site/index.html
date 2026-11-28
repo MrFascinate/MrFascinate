@@ -25,6 +25,22 @@
   addEventListener('DOMContentLoaded',function(){var s=d.createElement('script');s.src='assets/fx3d.js';d.body.appendChild(s)});
 })();
 </script>
+<script>
+/* Banner background trial: ?bg=1..5 loads one of five backgrounds for the top band. */
+(function(){
+  var m=/[?&]bg=([1-5])\b/.exec(location.search);if(!m)return;
+  var d=document;d.documentElement.classList.add('bg'+m[1]);
+  var l=d.createElement('link');l.rel='stylesheet';l.href='assets/bg-trial.css';d.head.appendChild(l);
+  if(m[1]!=='5')return;
+  addEventListener('DOMContentLoaded',function(){
+    var band=d.querySelector('.dark'),main=d.getElementById('main');if(!band||!main)return;
+    var v=d.createElement('video');v.className='bgvid';v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('aria-hidden','true');
+    function sync(){var s=main.getAttribute('src');if(s&&v.getAttribute('src')!==s){v.src=s;var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+    band.insertBefore(v,band.firstChild);sync();
+    new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['src']});
+  });
+})();
+</script>
 <style>html.fx3d:not(.fx3d-on) .tv{visibility:hidden}</style>
 <style>
 /* Mr. Fascinate · Channel Surf (space age).
