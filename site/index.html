@@ -27,12 +27,15 @@
 })();
 </script>
 <script>
-/* Banner background trial: ?bg=1..5 loads one of five backgrounds for the top band. */
+/* Banner trials. ?bg=1..5 swaps the background of the top band; ?hero=2 loads the "lights off" banner. */
 (function(){
-  var m=/[?&]bg=([1-5])\b/.exec(location.search);if(!m)return;
-  var d=document;d.documentElement.classList.add('bg'+m[1]);
-  var l=d.createElement('link');l.rel='stylesheet';l.href='assets/bg-trial.css';d.head.appendChild(l);
-  if(m[1]!=='5')return;
+  var d=document,q=location.search,bg=/[?&]bg=([1-5])\b/.exec(q),hero=/[?&]hero=2\b/.test(q);
+  if(!bg&&!hero)return;
+  function css(href){var l=d.createElement('link');l.rel='stylesheet';l.href=href;d.head.appendChild(l)}
+  if(bg){d.documentElement.classList.add('bg'+bg[1]);css('assets/bg-trial.css')}
+  if(hero){d.documentElement.classList.add('hero2');css('assets/hero2.css')}
+  if(!hero&&(!bg||bg[1]!=='5'))return;
+  /* a blurred copy of whatever is on the TV lights the room */
   addEventListener('DOMContentLoaded',function(){
     var band=d.querySelector('.dark'),main=d.getElementById('main');if(!band||!main)return;
     var v=d.createElement('video');v.className='bgvid';v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('aria-hidden','true');
