@@ -191,6 +191,14 @@ h1 em{font-style:normal;color:var(--blue)}
 .facts b{font-weight:700;color:var(--ink)}
 
 /* KEYNOTES */
+/* press: a quiet row of single-colour logos, each linking to the piece */
+.presslabel{margin:0 0 26px;text-align:center;font:600 14px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.pressrow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:26px clamp(14px,2.2vw,34px);align-items:center}
+.pressrow a{display:flex;align-items:center;justify-content:center;height:46px;opacity:.62;transition:opacity .2s}
+.pressrow a:hover,.pressrow a:focus-visible{opacity:1}
+.pressrow img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+@media (max-width:1060px){.pressrow{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:680px){.pressrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 26px}.pressrow a{height:40px}}
 .khead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .khead>*{min-width:0}
 .khead>div:first-child{padding-bottom:40px}
@@ -529,6 +537,24 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
         <li><b>LinkedIn Top Voice</b> in Technology</li>
       </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- PRESS -->
+  <section class="blk press" aria-labelledby="pressh" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="presslabel" id="pressh">Press</h2>
+      <ul class="pressrow">
+        <li><a href="https://www.forbes.com/sites/christophergray/2019/09/02/step-aside-bill-nye--neil-degrassi-justin-shaifer-is-the-emerging-stem-tv-personality-we-need-to-hear/" target="_blank" rel="noopener"><img src="assets/press/forbes.png" alt="Forbes" width="360" height="94" loading="lazy"><span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.facebook.com/watch/?v=539214044164028" target="_blank" rel="noopener"><img src="assets/press/abcnews.png" alt="ABC News" width="360" height="127" loading="lazy"><span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.essence.com/education/leaders-of-the-new-school/" target="_blank" rel="noopener"><img src="assets/press/essence.png" alt="Essence" width="360" height="74" loading="lazy"><span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.detpress.com/abcnews/pressrelease/soul-of-a-nation-next-3-9/" target="_blank" rel="noopener"><img src="assets/press/hulu.png" alt="Hulu" width="360" height="119" loading="lazy"><span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://afrotech.com/afrotech-future-50-justin-shaifer" target="_blank" rel="noopener"><img src="assets/press/afrotech.png" alt="AfroTech" width="360" height="50" loading="lazy"><span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.yahoo.com/news/salem-students-among-young-innovators-142919005.html" target="_blank" rel="noopener"><img src="assets/press/yahoonews.png" alt="Yahoo News" width="360" height="132" loading="lazy"><span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.pbs.org/video/climate-change-fctdyl/" target="_blank" rel="noopener"><img src="assets/press/pbs.png" alt="PBS" width="359" height="150" loading="lazy"><span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://nmaahc.si.edu/learn/students/through-window-and-mirror-narratives-african-american-stem-professionals" target="_blank" rel="noopener"><img src="assets/press/smithsonian.png" alt="Smithsonian" width="334" height="150" loading="lazy"><span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.ted.com/talks/justin_shaifer_how_to_speak_generation_z" target="_blank" rel="noopener"><img src="assets/press/tedx.png" alt="TEDx" width="360" height="107" loading="lazy"><span class="sr"> (opens in a new tab)</span></a></li>
+      </ul>
     </div>
   </section>
 
