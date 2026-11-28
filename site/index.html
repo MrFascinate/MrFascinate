@@ -215,6 +215,7 @@ h1 em{font-style:normal;color:var(--blue)}
 
 /* TV WALL: little TV sets with OSD captions */
 .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
+.wallmore{margin:44px 0 0;text-align:center}
 .show{--sh:#F5F8FD;--sh2:#E1E7F1;--sh3:#A9B3C7;border:0;background:none;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .15s;min-width:0}
 .show:hover{transform:translateY(-4px)}
 /* shell tones: powder blue, butter yellow, apricot */
@@ -359,6 +360,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   .wall{grid-template-columns:minmax(0,1fr)}
   /* phones: each show is a plain screen with a thin coloured bezel (no side controls, antenna or stand) */
   .wall{gap:30px}
+  .wallmore{margin-top:32px;text-align:left}
   .show .mset{grid-template-columns:minmax(0,1fr);gap:0;padding:7px;border-radius:26px;box-shadow:0 4px 0 -1px var(--sh3),0 18px 26px -18px rgba(20,21,31,.45)}
   .show .mset::before,.show .mset::after,.show .stem,.show .foot{display:none}
   .show .mbez{padding:0;border-radius:20px;background:none;box-shadow:none}
@@ -543,6 +545,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
     <div class="wrap">
       <h2 class="big" id="wallh" style="margin-bottom:44px">Shows hosted, produced and built by Justin.</h2>
       <div class="wall" id="wallGrid"></div>
+      <p class="wallmore"><a class="btn line" href="https://www.fascinate.media/" target="_blank" rel="noopener">View all productions<span class="sr"> on fascinate.media (opens in a new tab)</span></a></p>
     </div>
   </section>
 
@@ -657,7 +660,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   var L='assets/loops/';
   var CH=[
     {n:1,key:'Reel',src:'assets/video/banner.mp4',t:'Showreel',r:'Mr. Fascinate · Science communicator'},
-    {n:2,key:'Keynotes',s:'Talks',src:L+'keynotes.mp4',t:'On stage',r:'NCMPR · Academy Museum · TEDxYouth · FETC',b:'Keynotes, back to back.'},
+    {n:2,key:'Keynotes',s:'Talks',src:L+'keynotes.mp4',t:'On stage',r:'NCMPR · Academy Museum · TEDxYouth · FETC'},
     {n:3,key:'TV Shows',s:'TV',src:L+'tvshows.mp4',t:'On TV',r:'ABC News · WEDU PBS · ATTN · Al Roker Entertainment'},
     {n:4,key:'VFX Lab',s:'Lab',src:L+'dayonmars.mp4',t:'Day on Mars',r:'Creator · Unreal Engine series'},
     {n:5,key:'Books',src:L+'hood.mp4',t:'Hood Science',r:'Creator · Animated series, now a graphic novel'},
