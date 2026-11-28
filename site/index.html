@@ -163,6 +163,17 @@ h1 em{font-style:normal;color:var(--blue)}
 /* ABOUT */
 .about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
 .about>*{min-width:0}
+/* expandable bio */
+.bio{margin-top:22px;max-width:58ch}
+.bio summary{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font:700 16px/1 var(--sans);color:var(--ink);padding:12px 18px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bio summary::-webkit-details-marker{display:none}
+.bio summary::after{content:"";width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.bio[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.bio summary:hover{background:var(--pale)}
+.bio .biotext{padding-top:6px}
+.bio .biotext p{margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){.bio[open] .biotext{animation:bioin .3s ease both}}
+@keyframes bioin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .aside{display:grid;gap:34px}
 /* then and now: two tilted instant photos, blank frames */
 .thennow{margin:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(34px,4.6vw,64px) minmax(0,1fr);align-items:center;gap:clamp(8px,1.2vw,16px);padding:4% 2% 2% 3%}
@@ -214,6 +225,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .show .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(180deg,rgba(10,11,16,0),rgba(10,11,16,.82) 30%);padding:22px 14px 10px;font:400 22px/1.05 var(--osd);color:#fff;text-transform:uppercase;text-shadow:1px 1px 0 #000}
 .show .cap span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .show .cap span+span{font-size:18px;color:#C9DBF7;margin-top:3px}
+.show .cap span:empty{display:none}
 .show p{margin:18px 6px 0;text-align:center;font-size:16px;line-height:1.5;color:var(--ink-2)}
 .show[aria-current="true"] .mbez{box-shadow:0 0 0 3px var(--blue)}
 
@@ -382,6 +394,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
 .credits ul.logos li{display:flex;align-items:center;min-width:0}
 .credits ul.logos img{height:44px;width:auto;max-width:min(150px,100%);object-fit:contain;object-position:left center;display:block}
 .credits ul.logos img.wide{height:24px;max-width:min(190px,100%)}
+.credits ul.logos img.tedx{height:30px}
 @media (max-width:560px){.credits ul.logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px}.credits ul.logos img{height:36px;max-width:100%}.credits ul.logos img.wide{height:20px;max-width:100%}}
 </style>
 <link rel="stylesheet" href="assets/hero2.css">
@@ -465,7 +478,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
             <li><img src="assets/logos/smithsonian.png" alt="Smithsonian" width="1023" height="153" class="wide"></li>
             <li><img src="assets/logos/usasef.png" alt="USA Science &amp; Engineering Festival" width="380" height="180"></li>
             <li><img src="assets/logos/nsta.png" alt="National Science Teaching Association" width="480" height="180"></li>
-            <li><img src="assets/logos/toshiba.png" alt="Toshiba" width="1052" height="171" class="wide"></li>
+            <li><img src="assets/logos/tedx.png" alt="TEDx" width="605" height="180" class="tedx"></li>
             <li><img src="assets/logos/dodstem.png" alt="Department of Defense STEM" width="579" height="180"></li>
             <li><img src="assets/logos/nycdoe.png" alt="NYC Department of Education" width="294" height="180"></li>
             <li><img src="assets/logos/purdue.png" alt="Purdue University" width="278" height="180"></li>
@@ -485,6 +498,14 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
       <div>
         <h2 class="big" id="abh">From the South&nbsp;Side of Chicago to Forbes&nbsp;30&nbsp;Under&nbsp;30, on a mission to make science cool.</h2>
         <p class="lead">Justin "Mr. Fascinate" Shaifer is an award-winning science communicator, TV host and producer. He has hosted for Al Roker Entertainment, executive produced a PBS Digital Studios series, and built his own Unreal Engine shows about life on Mars and other worlds.</p>
+        <details class="bio">
+          <summary>Read the full bio</summary>
+          <div class="biotext">
+            <p>Justin grew up on the South Side of Chicago, where science was considered anything but cool. He majored in marine science at Hampton University and went on to graduate school at Columbia University.</p>
+            <p>Along the way he created Mr. Fascinate, a persona built to make STEM feel like it belongs to everyone. As Mr. Fascinate he travels all over the world engaging young people in science and technology, using cutting-edge media, from virtual production and real-time 3D worlds to green-screen sets, to bring big ideas to life.</p>
+            <p>On screen he has hosted for Al Roker Entertainment, executive produced and directed a PBS Digital Studios series, and hosted the Toshiba/NSTA ExploraVision awards with Bill Nye. He is the author of the upcoming novel <i>The Universe Game</i> and the creator of the Hood Science graphic novel <i>Nate &amp; Sci-Fly</i>.</p>
+          </div>
+        </details>
       </div>
       <div class="aside">
         <figure class="thennow">
@@ -643,7 +664,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   var L='assets/loops/';
   var CH=[
     {n:1,key:'Reel',src:'assets/video/banner.mp4',t:'Showreel',r:'Mr. Fascinate · Science communicator'},
-    {n:2,key:'Keynotes',s:'Talks',src:L+'keynotes.mp4',t:'On stage',r:'NCMPR · Academy Museum · TEDxYouth · FETC'},
+    {n:2,key:'Keynotes',s:'Talks',src:L+'keynotes.mp4',t:'On stage',r:''},
     {n:3,key:'TV Shows',s:'TV',src:L+'tvshows.mp4',t:'On TV',r:'ABC News · WEDU PBS · ATTN · Al Roker Entertainment'},
     {n:4,key:'VFX Lab',s:'Lab',src:L+'dayonmars.mp4',t:'Day on Mars',r:'Creator · Unreal Engine series'},
     {n:5,key:'Books',src:L+'hood.mp4',t:'Hood Science',r:'Creator · Animated series, now a graphic novel'},
