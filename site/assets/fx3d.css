@@ -33,7 +33,6 @@ html.fx3d .pod{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transfo
   html.fx3d .key:nth-child(3){left:34.07%;top:72.589%;width:11.636%;height:6.835%}
   html.fx3d .key:nth-child(4){left:46.595%;top:72.813%;width:11.646%;height:6.833%}
   html.fx3d .key:nth-child(5){left:59.367%;top:73.009%;width:11.681%;height:6.724%}
-  html.fx3d .key sup{display:none}
   html.fx3d .key .kl{display:none}html.fx3d .key .ks{display:inline}
   html.fx3d .key b{font-size:clamp(10.5px,1.1vw,14px);color:#1B2139}
   html.fx3d .key:hover{background:rgba(24,151,236,.22)}

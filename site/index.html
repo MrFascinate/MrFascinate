@@ -133,9 +133,8 @@ nav.top ul a:hover{color:var(--on-dark);background:rgba(245,246,250,.06)}
 .spk{position:relative;width:52px;height:52px;border-radius:50%;flex:none;background:radial-gradient(circle,#A9B3C7 1.7px,transparent 2.2px) 0 0/9px 9px,#E8EDF5;box-shadow:inset 0 0 0 4px #F5F8FD}
 .spk .led{position:absolute;right:-2px;bottom:2px}
 .keys{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;min-width:0;padding-bottom:5px}
-.key{position:relative;border:0;cursor:pointer;border-radius:7px;height:52px;background:var(--pale);color:var(--ink);display:grid;place-items:center;padding:16px 6px 8px;min-width:0;
+.key{position:relative;border:0;cursor:pointer;border-radius:7px;height:52px;background:var(--pale);color:var(--ink);display:grid;place-items:center;padding:6px;min-width:0;
   box-shadow:0 5px 0 #A9B3C7;transition:transform .08s,box-shadow .08s}
-.key sup{position:absolute;top:4px;right:6px;font:700 13px/1 var(--sans)}
 .key b{font:800 14px/1.1 var(--sans);text-align:center;letter-spacing:-.01em}
 .key .ks{display:none}
 .key:hover{background:#DCE7FA}
@@ -345,10 +344,9 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   .tv{margin-bottom:8px}
   .hero{padding-top:80px}
   .keys{gap:5px;padding-bottom:4px}
-  .key{height:46px;padding:15px 1px 5px;border-radius:6px;box-shadow:0 4px 0 #A9B3C7}
+  .key{height:46px;padding:2px 1px;border-radius:6px;box-shadow:0 4px 0 #A9B3C7}
   .key[aria-pressed="true"],.key:active{transform:translateY(4px)}
   .key b{font-size:clamp(10px,3vw,14px);letter-spacing:-.02em}
-  .key sup{top:3px;right:4px;font-size:9px}
   .key .kl{display:none}.key .ks{display:inline}
   .dialwrap,.dial{width:42px;height:42px}
   .dial{filter:drop-shadow(0 3px 0 #A9B3C7)}
@@ -684,7 +682,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
     if(!c.key)return;
     var b=el('button','key');b.type='button';b.dataset.i=i;
     b.setAttribute('aria-pressed',i===0);b.setAttribute('aria-label','Channel '+c.n+', '+c.key);
-    b.innerHTML='<sup aria-hidden="true">'+pad(c.n)+'</sup><b><span class="kl">'+c.key+'</span><span class="ks">'+(c.s||c.key)+'</span></b>';
+    b.innerHTML='<b><span class="kl">'+c.key+'</span><span class="ks">'+(c.s||c.key)+'</span></b>';
     b.onclick=function(){tune(i)};keys.appendChild(b);
   });
   WALL.forEach(function(i,k){
