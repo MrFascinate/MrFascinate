@@ -29,11 +29,20 @@
 <script>
 /* Banner trials. ?bg=1..5 swaps the background of the top band; ?hero=2 loads the "lights off" banner. */
 (function(){
-  var d=document,q=location.search,bg=/[?&]bg=([1-5])\b/.exec(q),hero=/[?&]hero=2\b/.test(q);
-  if(!bg&&!hero)return;
+  var d=document,q=location.search,bg=/[?&]bg=([1-5])\b/.exec(q),hm=/[?&]hero=([234])\b/.exec(q);
+  var hero=!!hm&&hm[1]!=='4',host=!!hm&&hm[1]!=='2';   /* 2 lights off · 3 lights off + host · 4 host only */
+  if(!bg&&!hm)return;
   function css(href){var l=d.createElement('link');l.rel='stylesheet';l.href=href;d.head.appendChild(l)}
   if(bg){d.documentElement.classList.add('bg'+bg[1]);css('assets/bg-trial.css')}
   if(hero){d.documentElement.classList.add('hero2');css('assets/hero2.css')}
+  if(host){
+    d.documentElement.classList.add('hero3');css('assets/hero3.css');
+    addEventListener('DOMContentLoaded',function(){
+      var sec=d.querySelector('.hero');if(!sec)return;
+      var im=d.createElement('img');im.className='host';im.alt='Justin in a NASA flight jacket, holding a space helmet under his arm';
+      im.src='assets/img/'+(/[?&]host=b\b/.test(q)?'host-helmet-b.webp':'host-helmet.webp');sec.appendChild(im);
+    });
+  }
   if(!hero&&(!bg||bg[1]!=='5'))return;
   /* a blurred copy of whatever is on the TV lights the room */
   addEventListener('DOMContentLoaded',function(){
