@@ -86,7 +86,7 @@ nav.top ul a:hover{color:var(--on-dark);background:rgba(245,246,250,.06)}
 .tvhint svg{width:clamp(20px,2.2vw,30px);height:auto;color:var(--blue)}
 .tvhint.off{opacity:0;transform:translateY(8px)}
 @media (prefers-reduced-motion:no-preference){.tvhint svg{animation:hintnudge 1.8s ease-in-out infinite}}
-@keyframes hintnudge{50%{transform:translate(3px,-4px)}}
+@keyframes hintnudge{50%{transform:translateY(-4px)}}
 @media (max-width:680px){.tvhint{width:36%;left:0;bottom:0;font-size:13px;font-weight:600;color:#fff;gap:4px}.tvhint svg{width:26px}}
 .podwrap{position:relative;max-width:820px;margin:0 auto}
 @media (prefers-reduced-motion:no-preference){.podwrap{animation:bob 5s ease-in-out infinite alternate}}
@@ -424,7 +424,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
               <div class="keys" role="group" aria-label="Channels" id="keys"></div>
             </div>
           </div>
-          <p class="tvhint" id="tvhint" aria-hidden="true"><svg viewBox="0 0 40 44" fill="none"><path d="M8 40C8 22 16 12 31 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M21 4l11 5-7 10" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Change the channel</span></p>
+          <p class="tvhint" id="tvhint" aria-hidden="true"><svg viewBox="0 0 40 44" fill="none"><path d="M7 40C7 26 21 24 22 7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M13 15l9-9 9 9" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Change the channel</span></p>
           <div class="stand" aria-hidden="true"><span class="pool"></span><span class="stem"></span><span class="base"></span></div>
         </div>
       </div>
