@@ -348,6 +348,14 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   .dial i::after{top:3px;width:5px;height:5px;margin-left:-2.5px}
   .spk{width:26px;height:26px;background-size:6px 6px;box-shadow:inset 0 0 0 2px #F5F8FD}
   .wall{grid-template-columns:minmax(0,1fr)}
+  /* phones: each show is a plain screen with a thin coloured bezel (no side controls, antenna or stand) */
+  .wall{gap:30px}
+  .show .mset{grid-template-columns:minmax(0,1fr);gap:0;padding:7px;border-radius:26px;box-shadow:0 4px 0 -1px var(--sh3),0 18px 26px -18px rgba(20,21,31,.45)}
+  .show .mset::before,.show .mset::after,.show .mfoot,.show .stem,.show .foot{display:none}
+  .show .mbez{padding:0;border-radius:20px;background:none;box-shadow:none}
+  .show[aria-current="true"] .mbez{box-shadow:0 0 0 3px var(--blue)}
+  .show .scr{border-radius:20px;aspect-ratio:16/9}
+  .show p{margin-top:12px}
   .hood,.ug{grid-template-columns:minmax(0,1fr)}
   .stats{gap:22px 18px}
   .proof{grid-template-columns:minmax(0,1fr)}
