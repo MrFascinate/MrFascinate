@@ -1,5 +1,4 @@
-/* 3D trial layer. Loaded only at /3d (or ?fx=3d). Everything is scoped to html.fx3d,
-   so the standard page is untouched. Motion is off under prefers-reduced-motion. */
+/* Depth layer: the rendered TV, book objects and leaning show tiles. Motion is off under prefers-reduced-motion. */
 
 /* ---------- Hero TV: the rendered metallic set ----------
    One still per lighting angle (assets/img/tv3d/tv3d-00..15.webp); fx3d.js draws the frame that matches the scroll position.

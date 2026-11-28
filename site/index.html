@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="hero2 hero3">
+<html lang="en" class="hero2 hero3 fx3d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,21 +21,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Rubik:wght@300;400;500;700;800;900&family=VT323&display=swap">
-<script>
-/* 3D trial: /3d (or ?fx=3d) loads an extra layer on top of this same page. */
-(function(){
-  if(!(/^\/3d\/?$/.test(location.pathname)||/[?&]fx=3d\b/.test(location.search)))return;
-  var d=document,r=d.documentElement;r.classList.add('fx3d');
-  function on(){r.classList.add('fx3d-on')}
-  setTimeout(on,2500);
-  addEventListener('DOMContentLoaded',function(){
-    /* added last so it layers over the banner styles */
-    var l=d.createElement('link');l.rel='stylesheet';l.href='assets/fx3d.css';l.onload=l.onerror=on;d.head.appendChild(l);
-    var s=d.createElement('script');s.src='assets/fx3d.js';d.body.appendChild(s);
-  });
-})();
-</script>
-<style>html.fx3d:not(.fx3d-on) .tv{visibility:hidden}</style>
 <style>
 /* Mr. Fascinate · Channel Surf (space age).
    Three colours: logo blue #5B95E6 (single accent), ink navy #14151F, cool off-white #F5F6FA, plus tints.
@@ -96,6 +81,15 @@ nav.top ul a:hover{color:var(--on-dark);background:rgba(245,246,250,.06)}
 /* flat ornaments (three max) */
 /* the space-age pod */
 .tv{position:relative}
+/* one-time hint under the set; fades out the first time someone changes channel */
+.tvhint{position:absolute;left:1%;bottom:3%;width:27%;margin:0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:5px;font:500 clamp(11px,1vw,13.5px)/1.25 var(--sans);color:var(--on-dark-2);pointer-events:none;transition:opacity .45s,transform .45s}
+.tvhint svg{width:clamp(20px,2.2vw,30px);height:auto;color:var(--blue)}
+.tvhint .press{display:none}
+@media (hover:hover) and (pointer:fine){.tvhint .tap{display:none}.tvhint .press{display:inline}}
+.tvhint.off{opacity:0;transform:translateY(8px)}
+@media (prefers-reduced-motion:no-preference){.tvhint svg{animation:hintnudge 1.8s ease-in-out infinite}}
+@keyframes hintnudge{50%{transform:translate(3px,-4px)}}
+@media (max-width:680px){.tvhint{width:30%;font-size:11px;bottom:2%}}
 .podwrap{position:relative;max-width:820px;margin:0 auto}
 @media (prefers-reduced-motion:no-preference){.podwrap{animation:bob 5s ease-in-out infinite alternate}}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-9px)}}
@@ -394,6 +388,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
 </style>
 <link rel="stylesheet" href="assets/hero2.css">
 <link rel="stylesheet" href="assets/hero3.css">
+<link rel="stylesheet" href="assets/fx3d.css">
 </head>
 <body>
 <div class="dark">
@@ -431,6 +426,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
               <div class="keys" role="group" aria-label="Channels" id="keys"></div>
             </div>
           </div>
+          <p class="tvhint" id="tvhint" aria-hidden="true"><svg viewBox="0 0 40 44" fill="none"><path d="M8 40C8 22 16 12 31 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M21 4l11 5-7 10" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="tap">Tap</span><span class="press">Press</span> a button to change the channel</span></p>
           <div class="stand" aria-hidden="true"><span class="pool"></span><span class="stem"></span><span class="base"></span></div>
         </div>
       </div>
@@ -692,8 +688,12 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
 
   function toTuner(){document.getElementById('tuner').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
   function noise(ctx,id){var d=id.data;for(var p=0;p<d.length;p+=4){var v=Math.random()*255|0;d[p]=d[p+1]=d[p+2]=v;d[p+3]=255}ctx.putImageData(id,0,0)}
+  var hint=document.getElementById('tvhint');
+  try{if(localStorage.getItem('mf-tvhint')==='1'&&hint)hint.classList.add('off')}catch(e){}
+  function hideHint(){if(!hint||hint.classList.contains('off'))return;hint.classList.add('off');try{localStorage.setItem('mf-tvhint','1')}catch(e){}}
   function tune(i){
     i=(i+CH.length)%CH.length;if(i===cur)return;cur=i;var c=CH[i];
+    hideHint();
     document.querySelectorAll('.key[data-i]').forEach(function(k){k.setAttribute('aria-pressed',+k.dataset.i===i)});
     document.querySelectorAll('.show[data-i]').forEach(function(k){k.setAttribute('aria-current',+k.dataset.i===i)});
     dialI.style.transform='rotate('+(i*(300/(CH.length-1))-150)+'deg)';
@@ -815,6 +815,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   wireForm('bookform','bmsg','Booking request (Mr. Fascinate site)','Request sent. Justin\'s team will reply by email.');
 })();
 </script>
+<script src="assets/fx3d.js"></script>
 
 </body>
 </html>

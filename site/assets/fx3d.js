@@ -1,4 +1,4 @@
-/* 3D trial layer (see fx3d.css). Sets a handful of CSS variables; all drawing is CSS. */
+/* Depth layer (see fx3d.css): the rendered TV and its frame sequence, book objects, leaning show tiles. */
 (function(){
   var root=document.documentElement;
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
