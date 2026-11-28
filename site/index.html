@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="hero2 hero3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,36 +21,11 @@
   if(!(/^\/3d\/?$/.test(location.pathname)||/[?&]fx=3d\b/.test(location.search)))return;
   var d=document,r=d.documentElement;r.classList.add('fx3d');
   function on(){r.classList.add('fx3d-on')}
-  var l=d.createElement('link');l.rel='stylesheet';l.href='assets/fx3d.css';l.onload=l.onerror=on;d.head.appendChild(l);
   setTimeout(on,2500);
-  addEventListener('DOMContentLoaded',function(){var s=d.createElement('script');s.src='assets/fx3d.js';d.body.appendChild(s)});
-})();
-</script>
-<script>
-/* Banner trials. ?bg=1..5 swaps the background of the top band; ?hero=2 loads the "lights off" banner. */
-(function(){
-  var d=document,q=location.search,bg=/[?&]bg=([1-5])\b/.exec(q),hm=/[?&]hero=([234])\b/.exec(q);
-  var hero=!!hm&&hm[1]!=='4',host=!!hm&&hm[1]!=='2';   /* 2 lights off · 3 lights off + host · 4 host only */
-  if(!bg&&!hm)return;
-  function css(href){var l=d.createElement('link');l.rel='stylesheet';l.href=href;d.head.appendChild(l)}
-  if(bg){d.documentElement.classList.add('bg'+bg[1]);css('assets/bg-trial.css')}
-  if(hero){d.documentElement.classList.add('hero2');css('assets/hero2.css')}
-  if(host){
-    d.documentElement.classList.add('hero3');css('assets/hero3.css');
-    addEventListener('DOMContentLoaded',function(){
-      var sec=d.querySelector('.hero');if(!sec)return;
-      var im=d.createElement('img');im.className='host';im.alt='Justin in a NASA flight jacket, holding a space helmet under his arm';
-      im.src='assets/img/'+(/[?&]host=b\b/.test(q)?'host-helmet-b.webp':'host-helmet.webp');sec.appendChild(im);
-    });
-  }
-  if(!hero&&(!bg||bg[1]!=='5'))return;
-  /* a blurred copy of whatever is on the TV lights the room */
   addEventListener('DOMContentLoaded',function(){
-    var band=d.querySelector('.dark'),main=d.getElementById('main');if(!band||!main)return;
-    var v=d.createElement('video');v.className='bgvid';v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('aria-hidden','true');
-    function sync(){var s=main.getAttribute('src');if(s&&v.getAttribute('src')!==s){v.src=s;var p=v.play();if(p&&p.catch)p.catch(function(){})}}
-    band.insertBefore(v,band.firstChild);sync();
-    new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['src']});
+    /* added last so it layers over the banner styles */
+    var l=d.createElement('link');l.rel='stylesheet';l.href='assets/fx3d.css';l.onload=l.onerror=on;d.head.appendChild(l);
+    var s=d.createElement('script');s.src='assets/fx3d.js';d.body.appendChild(s);
   });
 })();
 </script>
@@ -223,7 +198,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .formats b{color:var(--ink);font-weight:700}
 
 /* TV WALL: little TV sets with OSD captions */
-.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px}
 .wallmore{margin:44px 0 0;text-align:center}
 .show{--sh:#F5F8FD;--sh2:#E1E7F1;--sh3:#A9B3C7;border:0;background:none;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .15s;min-width:0}
 .show:hover{transform:translateY(-4px)}
@@ -232,8 +207,6 @@ h1 em{font-style:normal;color:var(--blue)}
 .show.tone1{--sh:#FBE8A6;--sh2:#F0D585;--sh3:#C8AC5A}
 .show.tone2{--sh:#FBCFA8;--sh2:#F1B98A;--sh3:#CA8F60}
 .show .mset{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;border-radius:120px 120px 104px 104px/96px 96px 84px 84px;padding:22px 24px 28px;background:var(--sh);box-shadow:inset 0 -10px 0 var(--sh2),0 7px 0 -1px var(--sh3),0 22px 30px -18px rgba(20,21,31,.4)}
-.show .mset::before{content:"";position:absolute;left:50%;top:-20px;width:4px;height:22px;margin-left:-2px;background:var(--sh3);border-radius:2px}
-.show .mset::after{content:"";position:absolute;left:50%;top:-27px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--blue)}
 .show .stem{display:block;width:60px;height:22px;margin:-4px auto 0;background:var(--sh2);clip-path:polygon(15% 0,85% 0,62% 100%,38% 100%)}
 .show .foot{display:block;width:120px;height:14px;margin:-2px auto 0;border-radius:50%;background:var(--sh);box-shadow:inset 0 -4px 0 var(--sh2),0 3px 0 var(--sh3)}
 .show .mbez{background:var(--ink);border-radius:40px/34px;padding:9px;box-shadow:0 0 0 4px var(--sh2)}
@@ -371,7 +344,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   .wall{gap:30px}
   .wallmore{margin-top:32px;text-align:left}
   .show .mset{grid-template-columns:minmax(0,1fr);gap:0;padding:7px;border-radius:26px;box-shadow:0 4px 0 -1px var(--sh3),0 18px 26px -18px rgba(20,21,31,.45)}
-  .show .mset::before,.show .mset::after,.show .stem,.show .foot{display:none}
+  .show .stem,.show .foot{display:none}
   .show .mbez{padding:0;border-radius:20px;background:none;box-shadow:none}
   .show[aria-current="true"] .mbez{box-shadow:0 0 0 3px var(--blue)}
   .show .scr{border-radius:20px;aspect-ratio:16/9}
@@ -414,6 +387,8 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
 .credits ul.logos img.wide{height:24px;max-width:min(190px,100%)}
 @media (max-width:560px){.credits ul.logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px}.credits ul.logos img{height:36px;max-width:100%}.credits ul.logos img.wide{height:20px;max-width:100%}}
 </style>
+<link rel="stylesheet" href="assets/hero2.css">
+<link rel="stylesheet" href="assets/hero3.css">
 </head>
 <body>
 <div class="dark">
@@ -464,6 +439,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
           <a class="btn line" id="reelBtn" href="https://vimeo.com/691139515" target="_blank" rel="noopener">View reel</a>
         </div>
       </div>
+      <img class="host" src="assets/img/host-helmet.webp" alt="Justin in a NASA flight jacket, holding a space helmet under his arm" width="900" height="1631">
     </section>
   </div>
 </div>
@@ -757,6 +733,15 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
     (function st(t){var k=Math.min(1,(t-t0)/420);k=1-Math.pow(1-k,3);setWipe(from+(to-from)*k);if(k<1)an=requestAnimationFrame(st)})(t0);
   }});
   setWipe(50);
+
+  /* Room light: a blurred copy of whatever is on the TV glows behind the set. */
+  (function(){
+    var band=document.querySelector('.dark');if(!band||reduce)return;
+    var v=document.createElement('video');v.className='bgvid';v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.setAttribute('aria-hidden','true');
+    function sync(){var s=main.getAttribute('src');if(s&&v.getAttribute('src')!==s){v.src=s;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}}
+    band.insertBefore(v,band.firstChild);sync();
+    new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['src']});
+  })();
 
   /* Videos play only while on screen (saves data and battery on phones and school laptops). */
   if('IntersectionObserver' in window){
