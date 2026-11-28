@@ -1,0 +1,53 @@
+{
+ "image": {
+  "width": 1808,
+  "height": 2002
+ },
+ "screen": {
+  "left": 11.785,
+  "top": 28.239,
+  "width": 71.294,
+  "height": 34.802,
+  "borderRadius": "10.7% / 20.3%"
+ },
+ "keys": [
+  {
+   "left": 9.927,
+   "top": 71.608,
+   "width": 11.011,
+   "height": 7.044
+  },
+  {
+   "left": 21.712,
+   "top": 72.245,
+   "width": 11.528,
+   "height": 6.903
+  },
+  {
+   "left": 34.07,
+   "top": 72.589,
+   "width": 11.636,
+   "height": 6.835
+  },
+  {
+   "left": 46.595,
+   "top": 72.813,
+   "width": 11.646,
+   "height": 6.833
+  },
+  {
+   "left": 59.367,
+   "top": 73.009,
+   "width": 11.681,
+   "height": 6.724
+  }
+ ],
+ "dial": {
+  "left": 73.85,
+  "top": 71.57,
+  "width": 9.834,
+  "height": 8.46
+ },
+ "note": "Single still until the lighting sequence is rendered.",
+ "frames": 1
+}

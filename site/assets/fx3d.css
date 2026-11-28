@@ -1,48 +1,31 @@
 /* 3D trial layer. Loaded only at /3d (or ?fx=3d). Everything is scoped to html.fx3d,
    so the standard page is untouched. Motion is off under prefers-reduced-motion. */
 
-/* ---------- Hero TV: shared tilt rig ---------- */
-html.fx3d .podwrap{perspective:1300px}
-html.fx3d .pod{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
-
-/* Phones keep the drawn orb (real, tappable keys) and gain depth between layers. */
-@media (max-width:680px){
-  html.fx3d .bezel{transform:translateZ(10px)}
-  html.fx3d .ctl{transform:translateZ(22px)}
-}
-
-/* Wider screens swap in the rendered metallic set. Rects come from the render (tv3d-rects.json). */
-@media (min-width:681px){
-  html.fx3d .podwrap{max-width:min(600px,calc((100vh - 230px)*.9031));aspect-ratio:1808/2002}
-  html.fx3d .ant,html.fx3d .stand,html.fx3d .dial .star,html.fx3d .dial i{display:none}
-  html.fx3d .pod{position:absolute;inset:0;display:block;padding:0;border-radius:0;background:none;box-shadow:none}
-  html.fx3d .pod::after{content:"";position:absolute;inset:0;background:url(img/tv3d.webp) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 30px 34px rgba(0,0,0,.45))}
-  /* moving highlight, masked to the set's silhouette */
-  html.fx3d .pod::before{content:"";position:absolute;inset:0;left:0;top:0;width:auto;height:auto;border-radius:0;transform:translateZ(2px);pointer-events:none;
-    background:radial-gradient(circle at var(--gx,32%) var(--gy,18%),rgba(255,255,255,.34),rgba(255,255,255,0) 42%);mix-blend-mode:screen;
-    -webkit-mask:url(img/tv3d.webp) center/100% 100% no-repeat;mask:url(img/tv3d.webp) center/100% 100% no-repeat}
-  /* picture sits behind the glass, so it shifts against the frame as the set turns */
-  html.fx3d .bezel{position:absolute;left:11.785%;top:28.239%;width:71.294%;height:34.802%;padding:0;border-radius:0;background:none;box-shadow:none;transform:translateZ(-26px) scale(1.07)}
-  html.fx3d .screen{width:100%;height:100%;aspect-ratio:auto;border-radius:10.7%/20.3%}
-  html.fx3d .osd-ch{font-size:26px;top:13%;right:12%}
-  html.fx3d .hud{inset:11% 9%}
-  html.fx3d .ctl,html.fx3d .ctl .top,html.fx3d .keys{display:contents}
-  html.fx3d .key{position:absolute;height:auto;padding:0;border-radius:16%/24%;background:transparent;box-shadow:none;transform:translateZ(1px);transition:background .12s}
-  html.fx3d .key:nth-child(1){left:9.927%;top:71.608%;width:11.011%;height:7.044%}
-  html.fx3d .key:nth-child(2){left:21.712%;top:72.245%;width:11.528%;height:6.903%}
-  html.fx3d .key:nth-child(3){left:34.07%;top:72.589%;width:11.636%;height:6.835%}
-  html.fx3d .key:nth-child(4){left:46.595%;top:72.813%;width:11.646%;height:6.833%}
-  html.fx3d .key:nth-child(5){left:59.367%;top:73.009%;width:11.681%;height:6.724%}
-  html.fx3d .key .kl{display:none}html.fx3d .key .ks{display:inline}
-  html.fx3d .key b{font-size:clamp(10.5px,1.1vw,14px);color:#1B2139}
-  html.fx3d .key:hover{background:rgba(24,151,236,.22)}
-  html.fx3d .key[aria-pressed="true"]{background:rgba(24,151,236,.72);box-shadow:inset 0 2px 5px rgba(20,21,31,.35);transform:translateZ(1px)}
-  html.fx3d .key:active{transform:translateZ(1px)}
-  html.fx3d .key:focus-visible,html.fx3d .dial:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-  html.fx3d .dialwrap{position:absolute;left:73.85%;top:71.57%;width:9.834%;height:8.46%;transform:translateZ(1px)}
-  html.fx3d .dial{width:100%;height:100%;filter:none;border-radius:50%}
-  html.fx3d .dial:hover{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
-}
+/* ---------- Hero TV: the rendered metallic set ----------
+   One still per lighting angle (assets/img/tv3d/tv3d-00..15.webp); fx3d.js draws the frame that matches the scroll position.
+   The screen, keys and dial are positioned over the render from rects.json. */
+html.fx3d .podwrap{perspective:1300px;max-width:min(600px,calc((100vh - 230px)*.9));aspect-ratio:var(--tvar,1808/2002);animation:none}
+html.fx3d .ant,html.fx3d .stand,html.fx3d .dial .star,html.fx3d .dial i,html.fx3d .pod::before,html.fx3d .pod::after{display:none}
+html.fx3d .pod{position:absolute;inset:0;display:block;padding:0;border-radius:0;background:none;box-shadow:none;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
+html.fx3d .tvimg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 30px 34px rgba(0,0,0,.5))}
+/* the picture sits behind the glass, so it shifts against the frame as the set turns */
+html.fx3d .bezel{position:absolute;padding:0;border-radius:0;background:none;box-shadow:none;transform:translateZ(-26px) scale(1.07)}
+html.fx3d .screen{width:100%;height:100%;aspect-ratio:auto}
+html.fx3d .osd-ch{font-size:clamp(15px,calc(var(--tvw,560px)*.046),26px);top:13%;right:12%}
+html.fx3d .hud{inset:11% 9%}
+html.fx3d .ctl,html.fx3d .ctl .top,html.fx3d .keys{display:contents}
+html.fx3d .key{position:absolute;height:auto;padding:0;border-radius:16%/24%;background:transparent;box-shadow:none;transform:translateZ(1px);transition:background .12s}
+html.fx3d .key::after{content:"";position:absolute;inset:-9px -1px}  /* larger tap area than the drawn cap */
+html.fx3d .key .kl{display:none}html.fx3d .key .ks{display:inline}
+html.fx3d .key b{font-size:clamp(9px,calc(var(--tvw,560px)*.0225),14px);color:#1B2139}
+html.fx3d .key:hover{background:rgba(24,151,236,.22)}
+html.fx3d .key[aria-pressed="true"]{background:rgba(24,151,236,.72);box-shadow:inset 0 2px 5px rgba(20,21,31,.35);transform:translateZ(1px)}
+html.fx3d .key:active{transform:translateZ(1px)}
+html.fx3d .key:focus-visible,html.fx3d .dial:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+html.fx3d .dialwrap{position:absolute;transform:translateZ(1px)}
+html.fx3d .dial{width:100%;height:100%;filter:none;border-radius:50%}
+html.fx3d .dial:hover{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
 
 /* ---------- Books as objects ---------- */
 html.fx3d .book3d{position:relative;display:block;overflow:visible;background:none;box-shadow:none;border-radius:0;--t:28px;
