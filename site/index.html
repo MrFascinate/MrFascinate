@@ -682,7 +682,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   WALL.forEach(function(i,k){
     var c=CH[i],m=el('button','show tone'+((k+Math.floor(k/3))%3));m.type='button';m.dataset.i=i;
     m.setAttribute('aria-label','Play '+c.t+' on the big screen. '+c.r);
-    m.innerHTML='<div class="mset"><div class="mbez"><div class="scr"><video autoplay muted loop playsinline preload="metadata" src="'+c.src+'" aria-hidden="true"></video><div class="cap"><span></span><span></span></div></div></div></div><span class="stem" aria-hidden="true"></span><span class="foot" aria-hidden="true"></span>';
+    m.innerHTML='<div class="mset"><div class="mbez"><div class="scr"><video muted loop playsinline preload="none" src="'+c.src+'" aria-hidden="true"></video><div class="cap"><span></span><span></span></div></div></div></div><span class="stem" aria-hidden="true"></span><span class="foot" aria-hidden="true"></span>';
     var cp=m.querySelector('.cap');cp.children[0].textContent=c.t;cp.children[1].textContent=c.r;
     if(c.b)m.appendChild(el('p',null,c.b));
     m.onclick=function(){tune(i);toTuner()};
@@ -736,6 +736,38 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
     (function st(t){var k=Math.min(1,(t-t0)/420);k=1-Math.pow(1-k,3);setWipe(from+(to-from)*k);if(k<1)an=requestAnimationFrame(st)})(t0);
   }});
   setWipe(50);
+
+  /* Videos play only while on screen (saves data and battery on phones and school laptops). */
+  if('IntersectionObserver' in window){
+    var vio=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var v=e.target;
+        if(e.isIntersecting){if(!reduce||v.id==='main'){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}}
+        else v.pause();
+      });
+    },{rootMargin:'250px 0px'});
+    Array.prototype.forEach.call(document.querySelectorAll('video'),function(v){vio.observe(v)});
+  }else{
+    Array.prototype.forEach.call(document.querySelectorAll('#wallGrid video'),function(v){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})});
+  }
+
+  /* Stats count up once when they scroll into view. */
+  (function(){
+    var box=document.querySelector('.stats');if(!box||reduce||!('IntersectionObserver' in window))return;
+    var items=Array.prototype.map.call(box.querySelectorAll('dt'),function(dt){
+      var m=/^(\d+)(.*)$/.exec(dt.textContent.trim());return m?{el:dt,n:+m[1],s:m[2]}:null}).filter(Boolean);
+    items.forEach(function(it){it.el.style.fontVariantNumeric='tabular-nums'});
+    var io=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting)return;io.disconnect();
+      var t0=performance.now(),D=1200;
+      (function step(now){
+        var k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);
+        items.forEach(function(it){it.el.textContent=Math.round(it.n*e)+it.s});
+        if(k<1)requestAnimationFrame(step);
+      })(t0);
+    },{threshold:.4});
+    io.observe(box);
+  })();
 
   /* View reel: plays the Vimeo reel in a dialog on this page. Without dialog support the link just opens Vimeo. */
   (function(){
