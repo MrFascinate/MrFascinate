@@ -216,7 +216,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .formats b{color:var(--ink);font-weight:700}
 
 /* TV WALL: little TV sets with OSD captions */
-.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 30px}
 .wallmore{margin:44px 0 0;text-align:center}
 .show{--sh:#F5F8FD;--sh2:#E1E7F1;--sh3:#A9B3C7;border:0;background:none;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .15s;min-width:0}
 .show:hover{transform:translateY(-4px)}
@@ -224,18 +224,16 @@ h1 em{font-style:normal;color:var(--blue)}
 .show.tone0{--sh:#CADCF6;--sh2:#B2C9EC;--sh3:#8CA6D0}
 .show.tone1{--sh:#FBE8A6;--sh2:#F0D585;--sh3:#C8AC5A}
 .show.tone2{--sh:#FBCFA8;--sh2:#F1B98A;--sh3:#CA8F60}
-.show .mset{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;border-radius:120px 120px 104px 104px/96px 96px 84px 84px;padding:22px 24px 28px;background:var(--sh);box-shadow:inset 0 -10px 0 var(--sh2),0 7px 0 -1px var(--sh3),0 22px 30px -18px rgba(20,21,31,.4)}
-.show .stem{display:block;width:60px;height:22px;margin:-4px auto 0;background:var(--sh2);clip-path:polygon(15% 0,85% 0,62% 100%,38% 100%)}
-.show .foot{display:block;width:120px;height:14px;margin:-2px auto 0;border-radius:50%;background:var(--sh);box-shadow:inset 0 -4px 0 var(--sh2),0 3px 0 var(--sh3)}
-.show .mbez{background:var(--ink);border-radius:40px/34px;padding:9px;box-shadow:0 0 0 4px var(--sh2)}
-.show .scr{position:relative;aspect-ratio:16/10;border-radius:32px/28px;overflow:hidden;background:#000;isolation:isolate}
+.show .mset{position:relative;display:grid;grid-template-columns:minmax(0,1fr);padding:8px;border-radius:28px;background:var(--sh);box-shadow:0 5px 0 -1px var(--sh3),0 20px 28px -18px rgba(20,21,31,.45)}
+.show .mbez{border-radius:21px}
+.show .scr{position:relative;aspect-ratio:16/9;border-radius:21px;overflow:hidden;background:#000;isolation:isolate}
 .show .scr video{width:100%;height:100%;object-fit:cover}
 .show .scr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:inherit;background:radial-gradient(ellipse 60% 40% at 26% 10%,rgba(255,255,255,.16),transparent 70%),repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px),radial-gradient(125% 105% at 50% 50%,transparent 60%,rgba(0,0,0,.5) 100%)}
 .show .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(180deg,rgba(10,11,16,0),rgba(10,11,16,.82) 30%);padding:22px 14px 10px;font:400 22px/1.05 var(--osd);color:#fff;text-transform:uppercase;text-shadow:1px 1px 0 #000}
 .show .cap span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .show .cap span+span{font-size:18px;color:#C9DBF7;margin-top:3px}
 .show .cap span:empty{display:none}
-.show p{margin:18px 6px 0;text-align:center;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.show p{margin:14px 6px 0;text-align:center;font-size:16px;line-height:1.5;color:var(--ink-2)}
 .show[aria-current="true"] .mbez{box-shadow:0 0 0 3px var(--blue)}
 
 
@@ -365,15 +363,8 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   .dial i{inset:9px;box-shadow:0 0 0 2px #fff}
   .dial i::after{top:3px;width:5px;height:5px;margin-left:-2.5px}
   .wall{grid-template-columns:minmax(0,1fr)}
-  /* phones: each show is a plain screen with a thin coloured bezel (no side controls, antenna or stand) */
-  .wall{gap:30px}
+    .wall{gap:30px}
   .wallmore{margin-top:32px;text-align:left}
-  .show .mset{grid-template-columns:minmax(0,1fr);gap:0;padding:7px;border-radius:26px;box-shadow:0 4px 0 -1px var(--sh3),0 18px 26px -18px rgba(20,21,31,.45)}
-  .show .stem,.show .foot{display:none}
-  .show .mbez{padding:0;border-radius:20px;background:none;box-shadow:none}
-  .show[aria-current="true"] .mbez{box-shadow:0 0 0 3px var(--blue)}
-  .show .scr{border-radius:20px;aspect-ratio:16/9}
-  .show p{margin-top:12px}
   .hood,.ug{grid-template-columns:minmax(0,1fr)}
   .stats{gap:22px 18px}
   .proof{grid-template-columns:minmax(0,1fr)}
@@ -732,7 +723,7 @@ footer.off .fn{margin:28px 0 0;font-size:14px;color:var(--on-dark-2)}
   WALL.forEach(function(i,k){
     var c=CH[i],m=el('button','show tone'+((k+Math.floor(k/3))%3));m.type='button';m.dataset.i=i;
     m.setAttribute('aria-label','Play '+c.t+' on the big screen. '+c.r);
-    m.innerHTML='<div class="mset"><div class="mbez"><div class="scr"><video muted loop playsinline preload="none" src="'+c.src+'" aria-hidden="true"></video><div class="cap"><span></span><span></span></div></div></div></div><span class="stem" aria-hidden="true"></span><span class="foot" aria-hidden="true"></span>';
+    m.innerHTML='<div class="mset"><div class="mbez"><div class="scr"><video muted loop playsinline preload="none" src="'+c.src+'" aria-hidden="true"></video><div class="cap"><span></span><span></span></div></div></div></div>';
     var cp=m.querySelector('.cap');cp.children[0].textContent=c.t;cp.children[1].textContent=c.r;
     if(c.b)m.appendChild(el('p',null,c.b));
     m.onclick=function(){tune(i);toTuner()};
