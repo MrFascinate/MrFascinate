@@ -1,0 +1,38 @@
+# Mr. Fascinate (Justin Shaifer) - www.mrfascinate.com
+# Everything on this site is public. Search engines, AI search and AI assistants are welcome.
+
+User-agent: *
+Allow: /
+
+# Named so the intent is unambiguous: AI search and assistant fetchers are allowed.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.mrfascinate.com/sitemap.xml
